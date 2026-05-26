@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="profile_style.css">
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    body{
+        margin: 0;
+        padding: 0;
+        font-weight: bolder;
+        background-size: 90rem;
+    }
+    .container{
+        background: url(img/Cuplikan\ layar\ 2025-01-17\ 113523\ copy.png);
+        height: 41.75rem;
+    }
+    nav{
+        width: 77rem;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .logo a{
+        margin-left: 2rem;
+        text-decoration: none;
+        font-size: 40pt;
+        font-weight: 600;
+        color: #fff;
+    }
+    nav .logo span{
+        color: rgba(3, 21, 59, 0.776);
+    }
+    nav ul li{
+        list-style: none;
+        display: inline-block;
+        margin: 10px 15px;
+    }
+    nav ul li a{
+        text-decoration: none;
+        color: #fff;
+        font-size: 18pt;
+        transition: 1s;
+    }
+    nav ul li a:hover{
+        color: rgb(7, 252, 203);
+    }
+    .navbar{
+        background: rgba(12, 104, 202, 0.427);
+        width: 95%;
+        height: 10vh;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;  
+        z-index: 1;  
+    }
+    nav .logo{
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        nav .menu{
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav .menu a{
+            color: white;
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+        nav .menu a::after{
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: aquamarine;
+            transition: ease 0.3s ease;
+        }
+        nav .menu a:hover::after{
+            width: 100%;
+        }
+    #menu-toggle{
+            display: none;
+        }
+        .menu-icon{
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .menu-icon span{
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .menu-container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    #home{
+        height: 60%;
+        /* background: maroon; */
+    }
+    .utama{
+        height: 28.8rem;
+    }
+    .utama h1{
+        color: rgba(255, 255, 255, 0.735);
+        margin-left: 6rem;
+        margin-top: 8rem;
+        font-size: 70px;
+    }
+    .utama h1 span{
+        color: rgb(0, 252, 113);
+    }
+    #food{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(90deg,rgb(58, 7, 76),rgb(5, 88, 28));
+        height: 51.5rem;
+    }
+    #food .container2 {
+        display: grid;
+        grid-template-columns: repeat(2,auto);
+        grid-template-rows: repeat(2,auto);
+        gap: 1%;
+        width: 95%;
+    }
+    .container2 #makanan{
+        margin-top: 5rem;
+        background: linear-gradient(180deg,midnightblue,cyan);
+        height: 20rem;
+        width: 35rem;
+        border-radius: 5px;
+    }
+    #beli{
+        background: linear-gradient(90deg,rgb(58, 7, 76),rgb(5, 88, 28));
+        height: 45.5rem;
+    }
+    .card-body p{
+        margin-bottom: 1rem;
+    }
+    .filter select{
+        margin-top: 3rem;
+    }
+    .container-inner{
+        display: grid;
+        grid-template-columns: repeat(2,auto);
+    }
+    #content .hero-slider{
+        background: linear-gradient(90deg,rgb(58, 7, 76),rgb(5, 88, 28));
+        height: 51.5rem;
+    }
+    .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            /* margin-top: 70px; */
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-1 { background: linear-gradient(90deg,rgb(58, 7, 76),rgb(5, 88, 28) 100%); }
+        .slide-2 { background: linear-gradient(90deg,rgb(58, 7, 76),rgb(5, 88, 28) 100%); }
+        .slide-3 { background: linear-gradient(90deg,rgb(58, 7, 76),rgb(5, 88, 28) 100%); }
+
+        .slide-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 10% 60px;
+            flex-wrap: wrap;
+            gap: 50px;
+            height: 100%;
+        }
+
+        .slide-text {
+            flex: 1;
+            min-width: 300px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .slide-text h3 {
+            font-size: 18px;
+            color: #2d85b3;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .slide-text h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #085555;
+        }
+
+        .slide-text h1 span {
+            color: #2d91b3;
+        }
+
+        .slide-text p {
+            color: #4a627a;
+            font-size: 18px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .slide-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .slide-image img {
+            max-width: 100%;
+            border-radius: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Slider Navigation */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            background: rgba(45, 133, 179, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(45, 133, 179, 0.3);
+        }
+
+        .slider-arrow:hover {
+            background: #2d85b3;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-arrow i {
+            font-size: 20px;
+            color: #2d85b3;
+        }
+
+        .slider-arrow:hover i {
+            color: white;
+        }
+
+        .prev-arrow { left: 30px; }
+        .next-arrow { right: 30px; }
+
+        /* Slider Dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(6, 115, 90, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #0b6119;
+            width: 28px;
+            border-radius: 10px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a0685, #0ec96e);
+            padding: 12px 32px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45, 133, 179, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid #a30fec;
+            padding: 10px 30px;
+            border-radius: 40px;
+            color: #13633d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #077326;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            *{
+                /* width: auto; */
+                /* position: fixed; */
+                /* background: fixed;
+                overflow: hidden;
+                overflow-y: scroll; */
+                /* background-position: 768px; */
+                /* position: absolute; */
+                /* overscroll-behavior-x: contain; */
+                /* padding: 0; */
+                /* margin: 0; */
+                /* overflow-wrap: break-word; */
+                /* width: 768px; */
+                /* visibility: hidden; */
+                
+            }
+            body{
+                /* position: fixed; */
+                /* max-width: 768px; */
+                width: 768px;
+                height: 3000px;
+                /* overflow: hidden; */
+            }
+            /* .navbar{
+                float: none;
+                display: block;
+                text-align: left;
+            } */
+            section #home,#food,#content{
+                height: 60rem;
+                /* overflow: hidden; */
+                /* background-attachment: none; */
+            }
+            /* * section {
+                overflow-x: none-hidden;
+            } */
+            .slide-dot .dot{
+                margin-bottom: -20rem;
+                position: fixed;
+            }
+            .slide-image{
+                margin-bottom: 10rem;
+            }
+            .container{
+                overflow-x: hidden;
+                width: 768px;
+            }
+            #beli{
+                overflow-y: scroll;
+            }
+            .navbar{
+                width: 730px;
+            }
+            .menu{
+                position: absolute;
+                top: 100%;
+                left: 0%;
+                right: 0;
+                flex-direction: column;
+                background-color: rgb(0, 0, 0);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+            }
+            #menu-toggle:checked+ .menu-icon+ .menu{
+                /* margin-top: 20rem; */
+                max-height: 300px;
+                /* margin-left: 10rem; */
+            }
+            .menu-icon{
+                display: flex;
+                /* justify-content: center; */
+                /* display: grid; */
+            }
+            
+        }
+</style>
+<body>
+    <div class="container">
+        <div class="slide1">
+            <nav>
+                <div class="navbar">
+                    <div class="logo">
+                        <a href="#">GA<span>CO</span>AN</a>
+                    </div>
+                    <input type="checkbox" id="menu-toggle">
+                    <label for="menu-toggle" class="menu-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </label>
+                    <ul class="menu">
+                        <li><a href="#home">home</a></li>
+                        <li><a href="#food">food</a></li>
+                        <li><a href="#beli">beli</a></li>
+                        <li><a href="#content">content</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <section id="home">
+                <div class="utama">
+                    <h1>welcome <br> <span>food lover</span></h1>
+                </div>
+            </section>    
+        </div>
+    </div>    
+        <section id="food">
+            <div class="container2">
+                <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="img/nasgor.jpg" alt="profile1">
+                                <h2>nasi goreng</h2>
+                            </div>
+                            <div class="flip-card-back">
+                                <h2>nasi goreng</h2>
+                                <p>nasi goreng atau nasgor adalah fried rice yang populer di indonesia.</p>
+                                <form action="#beli">
+                                    <button>beli</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="img/nasi.jpg" alt="profile1">
+                                <h2>nasi ayam</h2>
+                            </div>
+                            <div class="flip-card-back">
+                                <h2>nasi ayam</h2>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                                <form action="#beli">
+                                    <button>beli</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="img/pempek.jpg" alt="profile1">
+                                <h2>pempek</h2>
+                            </div>
+                            <div class="flip-card-back">
+                                <h2>pempek</h2>
+                                <p>makanan tradisional indonesia populer dan ditemukan di palembang yang memiliki banyak jenis.</p>
+                                <form action="#beli">
+                                    <button>beli</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="img/martabak.jpg" alt="profile1">
+                                <h2>martabak</h2>
+                            </div>
+                            <div class="flip-card-back">
+                                <h2>martabak</h2>
+                                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                                <form action="#beli">
+                                    <button>beli</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+<section id="beli">
+<div class="container3">
+    <div class="filter">
+        <select onchange="filterProduk(this.value)">
+            <option value="all">semua</option>
+            <option value="tradisional">tradisional</option>
+            <option value="nasi">nasi</option>
+            <option value="desert">desert</option>
+        </select>
+    </div>
+
+    <div class="container-inner">
+        <div class="kiri">
+            <div class="produk-list" id="produk-list"></div>
+        </div>
+    
+
+        <div class="cart">
+            <div class="cart-header">
+               <h3>&#128722; keranjang(<span id="cart-count">0</span>)</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>produk</th>
+                        <th>harga</th>
+                        <th>qty</th>
+                        <th>subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+            <div class="total-section">
+                <h3>total: Rp <span id="total">0</span></h3>
+                <button class="checkout" onclick="checkout()">checkout</button>
+            </div>
+        </div>
+    </div> 
+</div>
+</section>
+<section id="content" class="hero-slider">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="slide slide-1 active">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3>GACOAN</h3>
+                        <h1>tempat makan <span>pilihan pertama</span></h1>
+                        <p>tempat makan paling enak di indo.</p>
+                        <div class="btn-group">
+                            <a href="#beli" class="btn-primary">beki makanan</a>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="img/Cuplikan layar 2025-01-17 113523.png" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3>koki utama</h3>
+                        <h1>Rafael <span>Gunadi</span></h1>
+                        <p>Rafael adalah orang yang membuat makanan dia adalah koki utama yang terpercaya.</p>
+                        <div class="btn-group">
+                            <a href="#doctors" class="btn-primary">desain</a>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="img/Cuplikan layar 2025-05-22 073459.png" alt="Tim Dokter">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide slide-3">
+            <div class="slide-content">
+                
+                <div class="slide-text">
+                    <h3>assistant koki</h3>
+                    <h1>jean <span>pedro</span> Le adam</h1>
+                    <p>pedro adalah orang yang membantu rafael membuat makanan.</p>
+                    <div class="btn-group">
+                        <a href="#facilities" class="btn-primary">Lihat Fasilitas</a>
+                        <a href="#contact" class="btn-outline">Hubungi Kami</a>
+                    </div>
+                </div>
+                <div class="slide-image">
+                    <img src="img/Cuplikan layar 2025-08-01 082300.png" alt="Fasilitas">
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="slider-arrow prev-arrow" id="prevSlide"><i class="fas fa-chevron-left"></i></div>
+        <div class="slider-arrow next-arrow" id="nextSlide"><i class="fas fa-chevron-right"></i></div>
+        <div class="slider-dots" id="sliderDots">
+            <div class="dot active" data-slide="0"></div>
+            <div class="dot" data-slide="1"></div>
+            <div class="dot" data-slide="2"></div>
+        </div>
+</section>
+<script>
+    const flipcards = document.querySelectorAll('.flip-card');
+flipcards.forEach(card => {
+    card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+    });
+});
+const produk = [
+        {id : 1,nama: "martabak", harga:20000, kategori:"tradisional" ,gambar: "",},
+        {id : 2,nama: "pempek", harga:3000, kategori:"tradisional" ,gambar: ""},
+        {id : 3,nama: "nasi ayam", harga:15000, kategori:"nasi" ,gambar: ""},
+        {id : 4,nama: "nasi goreng", harga:10000, kategori:"nasi" ,gambar: ""},
+        {id : 5,nama: "pudding", harga:12000, kategori:"desert" ,gambar: ""},
+        {id : 6,nama: "cookie", harga:5000, kategori:"desert" ,gambar: ""}
+    ];
+
+    let cart =[];
+
+    const tampilkanProduk = function(data){
+        const el = document.getElementById("produk-list")
+        el.innerHTML = "";
+
+        data.forEach(item => {
+            el.innerHTML +=`
+            <div class="cart">
+                <img src="${item.gambar}">
+                <div class="card-body">
+                    <h3>${item.nama}</h3>
+                    <p>Rp ${item.harga}</p>
+                    <button onclick="tambahCart(${item.id})">tambah</button>
+                </div>
+            </div>`;
+        });
+    };
+
+    tampilkanProduk(produk);
+
+    function filterProduk(k){
+        tampilkanProduk(k === "all" ? produk : produk.filter(p=> p.kategori === k));
+    }
+
+    function tambahCart(id){
+        const item = produk.find(p =>p.id === id);
+        const exist = cart.find(p =>p.id === id);
+
+        exist ? exist.qty++ : cart.push({...item, qty: 1});
+        renderCart();
+    }
+    function prosesCart(cb){
+        cart.forEach(cb);
+    }
+    
+    function renderCart(){
+        const el = document.getElementById("cart-items");
+        el.innerHTML="";
+
+        prosesCart(item => {
+            el.innerHTML += `
+            <tr>
+                <td>
+                    <img src="${item.gambar}" class="cart-img"><br>
+                    ${item.nama}
+                </td>
+                <td>Rp ${item.harga}</td>
+                <td>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="kurang(${item.id})">-</button>
+                        ${item.qty}
+                        <button class="qty-btn" onclick="tambah(${item.id})">+</button>
+                    </div>
+                </td>   
+                <td><b>Rp ${item.harga * item.qty}</b></td>
+                <td>
+                    <button class="remove-btn" onclick="hapus(${item.id})">x</button>
+                </td>         
+            </tr>`;
+        });
+
+        document.getElementById("cart-count").innerText = cart.length;
+        document.getElementById("total").innerText = totalRekursif(cart);
+    }
+
+    function tambah(id){cart.find(p=> p.id === id).qty++; renderCart();}
+
+    function kurang(id){
+        const item = cart.find(p=> p.id === id);
+        item.qty--;
+        if(item.qty <=0) cart = cart.filter(p=> p.id !== id)
+        renderCart();
+    }
+
+    function hapus(id){
+        cart = cart.filter(p=> p.id !== id);
+        rendercart();
+    }
+
+    function totalRekursif(data, i = 0){
+        if(i >= data.length) return 0;
+        return (data[i].harga * data[i].qty)+ totalRekursif(data, i + 1);
+    }
+
+    function checkout(){
+        if(cart.length === 0) return alert("keranjang kosong!");
+
+        let struk = "=== struk ===\n";
+        cart.forEach(i => {
+            struk += `${i.nama} x${i.qty} = Rp ${i.harga * i.qty}\n`
+        });
+
+        struk += "total: Rp" + totalRekursif(cart);
+        alert(struk);
+
+        cart = [];
+        renderCart();
+    }
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    let currentSlide = 0;
+    let slideInterval;
+    let isPlaying = true;
+    const slideDuration = 5000;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function resetInterval() {
+        if (slideInterval) clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            if (isPlaying) nextSlide();
+        }, slideDuration);
+    }
+
+    const sliderSection = document.querySelector('.hero-slider');
+    sliderSection.addEventListener('mouseenter',() => { isPlaying = false;});
+    sliderSection.addEventListener('mouseleave',() => { isPlaying = true; resetInterval(); });
+
+    prevBtn.addEventListener('click', () => { prevSlide(); resetInterval(); });
+    nextBtn.addEventListener('click', () => { nextSlide(); resetInterval(); });
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => { showSlide(index); resetInterval(); });
+    });
+
+    resetInterval();
+</script>
+
+</body>
+</html>
